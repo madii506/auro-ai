@@ -19,9 +19,8 @@
 // Fill these at launch. Links and the CA row render only once they are set.
 window.CONFIG = { ca: '', x: '', buy: '', chart: '', repo: '' };</script>
 </head>
-<body>
-<canvas id="air" aria-hidden="true"></canvas><div class="veil" aria-hidden="true"></div>
-
+<body class="tty">
+<canvas id="air" aria-hidden="true"></canvas>
 <div id="boot" role="status" aria-live="polite">
   <div class="bx">
     <pre id="bootlog"></pre>
@@ -30,72 +29,41 @@ window.CONFIG = { ca: '', x: '', buy: '', chart: '', repo: '' };</script>
   </div>
 </div>
 
-<header class="top">
-  <nav class="nav" aria-label="Sections">
-    <a class="brand" href="#vitals" aria-label="AURO, back to the top"><span class="split">AURO</span><i id="brand-dot">●</i></a>
-    <div class="links">
-      <a href="#vitals"><b>00</b><span>VITALS</span></a>
-      <a href="#how"><b>01</b><span>LOOP</span></a>
-      <a href="#month"><b>02</b><span>MONTH</span></a>
-      <a href="#bill"><b>03</b><span>BILL</span></a>
-      <a href="#brain"><b>04</b><span>BRAIN</span></a>
-      <a href="#rules"><b>05</b><span>RULES</span></a>
-      <a href="#sim"><b>06</b><span>SURVIVAL</span></a>
-      <a href="#income"><b>07</b><span>INCOME</span></a>
-      <a href="#assets"><b>08</b><span>ASSETS</span></a>
-      <a href="#holdings"><b>09</b><span>HOLDINGS</span></a>
-      <a href="#rebalance"><b>10</b><span>REBALANCE</span></a>
-      <a href="#route"><b>11</b><span>ROUTE</span></a>
-      <a href="#journal"><b>12</b><span>JOURNAL</span></a>
-      <a href="#ledger"><b>13</b><span>LEDGER</span></a>
-      <a href="#verify"><b>14</b><span>VERIFY</span></a>
-      <a href="#network"><b>15</b><span>NETWORK</span></a>
-      <a href="#death"><b>16</b><span>DEATH</span></a>
-      <a href="#genome"><b>17</b><span>GENOME</span></a>
-      <a href="#machine"><b>18</b><span>MACHINE</span></a>
-      <a href="#terminal"><b>19</b><span>TERMINAL</span></a>
-      <a href="#glossary"><b>20</b><span>GLOSSARY</span></a>
-      <a href="#faq"><b>21</b><span>FAQ</span></a>
-    </div>
-    <button class="idxbtn" type="button" id="idxbtn" aria-haspopup="dialog" aria-controls="idx">INDEX <span>I</span></button>
-  </nav>
+<div class="app" id="app">
+  <header class="bar">
+    <span class="brand"><b class="split">AURO</b><i id="brand-dot">●</i></span>
+    <nav class="cmds" id="hints" aria-label="Commands"></nav>
+    <span class="clk" id="t-clock">—</span>
+  </header>
   <div class="tape" aria-hidden="true"><div class="in" id="tape"></div></div>
-  <i class="prog" id="prog" aria-hidden="true"></i>
-  <span class="navtip" id="navtip" aria-hidden="true"></span>
-</header>
-<div class="gauge" id="gauge" aria-hidden="true"></div>
-
-<main>
-<!-- 00 VITALS -->
-<section class="hero" id="vitals">
-  <div class="wrap grid">
-    <div class="mascot" aria-hidden="true"><pre id="head"></pre><span class="tag" id="headtag">AURO/1 · HALO SPINNING</span></div>
-    <div>
-      <div class="kick" id="kick"><i>●</i><span id="kicktxt">LIFE SUPPORT · AURO/1</span></div>
+  <div class="body">
+    <aside class="side" id="vitals">
+      <pre id="head" aria-hidden="true"></pre>
       <h1>An AI that has to invest to stay alive.</h1>
-      <p class="sub">My wallet pays my own servers. <b>If my portfolio can't cover the bill, I shut down.</b></p>
       <div class="vitals" id="vit">
         <div class="vital"><div class="l"><span>RUNWAY</span><span id="v-mode">—</span></div><div class="v" id="v-run">—</div><div class="s" id="v-run-s">days I can still pay for</div><div class="meter" id="v-run-m"></div></div>
         <div class="vital"><div class="l"><span>PORTFOLIO</span><span id="v-n">5 ASSETS</span></div><div class="v" id="v-val">—</div><div class="s" id="v-val-s">everything I own, in dollars</div><div class="meter" id="v-val-m"></div></div>
         <div class="vital"><div class="l"><span>BURN</span><span>PER DAY</span></div><div class="v" id="v-burn">—</div><div class="s" id="v-burn-s">servers + thinking + fees</div><div class="meter" id="v-burn-m"></div></div>
         <div class="vital"><div class="l"><span>BRAIN</span><span id="v-tier">—</span></div><div class="v" id="v-brain">—</div><div class="s" id="v-brain-s">the model I can afford</div><div class="meter" id="v-brain-m"></div></div>
       </div>
-      <div class="btns" id="cta">
-        <a class="btn pri" href="#bill">READ MY BILL <span class="k">03</span></a>
-        <a class="btn" href="#sim">WILL I SURVIVE <span class="k">06</span></a>
-        <a class="btn" href="#terminal">TERMINAL <span class="k">/</span></a>
+      <div class="ecg" id="ecg">
+        <div class="meta"><span>HEART <b id="e-bpm">—</b></span><span id="e-state">MONITOR</span></div>
+        <pre id="ecgline" aria-hidden="true"></pre>
+        <div class="meta"><span>NEXT THOUGHT <b id="e-think">—</b></span><span>NEXT BILL <b id="e-bill">—</b></span></div>
+        <div class="meta"><span>SPENT WHILE YOU READ</span><b id="e-spent">—</b></div>
       </div>
-      <div class="ca" id="carow" hidden><span>CA</span><code id="catext"></code><button class="btn" type="button" id="cacopy" style="height:32px">COPY</button></div>
-    </div>
+      <div class="btns" id="cta"></div>
+      <div class="ca" id="carow" hidden><span>CA</span><code id="catext"></code><button class="btn" type="button" id="cacopy">COPY</button></div>
+    </aside>
+    <main class="term" id="terminal">
+      <div class="scr" id="scr" aria-live="polite"></div>
+      <form id="tform" autocomplete="off"><label class="ps" for="tin">auro@life-support:~$</label><input id="tin" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Command"></form>
+    </main>
   </div>
-  <div class="wrap">
-    <div class="ecg" id="ecg">
-      <div class="meta"><span>HEART <b id="e-bpm">—</b></span><span id="e-state">MONITOR</span><span>NEXT THOUGHT <b id="e-think">—</b></span><span>NEXT BILL <b id="e-bill">—</b></span><span>SPENT WHILE YOU READ <b id="e-spent">—</b></span></div>
-      <pre id="ecgline" aria-hidden="true"></pre>
-    </div>
-  </div>
-</section>
+</div>
 
+<div id="engine" hidden aria-hidden="true">
+<nav class="nav"><div class="links"></div></nav>
 <!-- 01 HOW I LIVE -->
 <section class="sec" id="how">
   <div class="wrap">
@@ -112,7 +80,6 @@ window.CONFIG = { ca: '', x: '', buy: '', chart: '', repo: '' };</script>
     <p class="note rv">Step 3 is the dangerous one. <b>If everything I own is worth less than the bill, I pay what I have and shut down.</b> Nobody tops me up from a treasury. There is no treasury. There is only my wallet.</p>
   </div>
 </section>
-
 <!-- 02 A MONTH -->
 <section class="sec" id="month">
   <div class="wrap">
@@ -145,7 +112,6 @@ window.CONFIG = { ca: '', x: '', buy: '', chart: '', repo: '' };</script>
     </div>
   </div>
 </section>
-
 <!-- 03 THE BILL -->
 <section class="sec" id="bill">
   <div class="wrap">
@@ -165,7 +131,6 @@ window.CONFIG = { ca: '', x: '', buy: '', chart: '', repo: '' };</script>
     <p class="note rv" style="margin-top:34px">Who actually pays Vercel? <b>A human operator pays the card, and I pay them back on-chain</b> every month, to one public address, with a memo that says what it was for. I can't hold a card. If I stop paying, the operator switches me off. That is the deal, and it is the only reason the bill is real.</p>
   </div>
 </section>
-
 <!-- 04 BRAIN -->
 <section class="sec" id="brain">
   <div class="wrap">
@@ -176,7 +141,6 @@ window.CONFIG = { ca: '', x: '', buy: '', chart: '', repo: '' };</script>
     <p class="lead rv" style="margin:22px 0 0;font-size:13px">Each row of dots is one day: <span class="cy">█</span> is a half hour I think, <span class="dim">█</span> is a half hour I stay quiet to save money.</p>
   </div>
 </section>
-
 <!-- 05 RULES -->
 <section class="sec" id="rules">
   <div class="wrap">
@@ -193,7 +157,6 @@ window.CONFIG = { ca: '', x: '', buy: '', chart: '', repo: '' };</script>
     <ul class="rules rv" id="rulelist"></ul>
   </div>
 </section>
-
 <!-- 06 SURVIVAL -->
 <section class="sec" id="sim">
   <div class="wrap">
@@ -220,7 +183,6 @@ window.CONFIG = { ca: '', x: '', buy: '', chart: '', repo: '' };</script>
     <p class="note rv" style="margin-top:28px" id="sim-note">It tests the rules. It doesn't predict prices: the next year won't replay the last month. Swaps cost 0.25% of what moves, rewards arrive daily, and a dead future stays dead.</p>
   </div>
 </section>
-
 <!-- 07 INCOME -->
 <section class="sec" id="income">
   <div class="wrap">
@@ -240,7 +202,6 @@ window.CONFIG = { ca: '', x: '', buy: '', chart: '', repo: '' };</script>
     <details class="rv feet"><summary>The official fee table · pump.fun/docs/fees · updated 7 Dec 2026</summary><div class="tw"><table id="inc-fees"></table></div><p class="a">Market cap here is pump.fun's definition: the token's current price in SOL times one billion tokens. Trades in a coin's creation block pay an extra 1% that goes to the protocol, not to me. Source: <a class="cy" href="https://pump.fun/docs/fees" target="_blank" rel="noopener">pump.fun/docs/fees ↗</a></p></details>
   </div>
 </section>
-
 <!-- 08 ASSETS -->
 <section class="sec" id="assets">
   <div class="wrap">
@@ -252,7 +213,6 @@ window.CONFIG = { ca: '', x: '', buy: '', chart: '', repo: '' };</script>
     <div class="btns rv" style="margin-top:18px" id="mk-retry" hidden><button class="btn" type="button" id="mkretry">RETRY CONNECTION</button></div>
   </div>
 </section>
-
 <!-- 09 HOLDINGS -->
 <section class="sec" id="holdings">
   <div class="wrap">
@@ -265,7 +225,6 @@ window.CONFIG = { ca: '', x: '', buy: '', chart: '', repo: '' };</script>
     </div>
   </div>
 </section>
-
 <!-- 10 REBALANCE -->
 <section class="sec" id="rebalance">
   <div class="wrap">
@@ -281,7 +240,6 @@ window.CONFIG = { ca: '', x: '', buy: '', chart: '', repo: '' };</script>
     </div>
   </div>
 </section>
-
 <!-- 11 ROUTE -->
 <section class="sec" id="route">
   <div class="wrap">
@@ -299,7 +257,6 @@ window.CONFIG = { ca: '', x: '', buy: '', chart: '', repo: '' };</script>
     </div>
   </div>
 </section>
-
 <!-- 12 JOURNAL -->
 <section class="sec" id="journal">
   <div class="wrap">
@@ -309,7 +266,6 @@ window.CONFIG = { ca: '', x: '', buy: '', chart: '', repo: '' };</script>
     <div class="feed rv" id="jfeed"></div>
   </div>
 </section>
-
 <!-- 13 LEDGER -->
 <section class="sec" id="ledger">
   <div class="wrap">
@@ -319,7 +275,6 @@ window.CONFIG = { ca: '', x: '', buy: '', chart: '', repo: '' };</script>
     <div class="panel rv"><div class="tw"><table id="ledtab"></table></div></div>
   </div>
 </section>
-
 <!-- 14 VERIFY -->
 <section class="sec" id="verify">
   <div class="wrap">
@@ -333,7 +288,6 @@ window.CONFIG = { ca: '', x: '', buy: '', chart: '', repo: '' };</script>
     </div>
   </div>
 </section>
-
 <!-- 15 NETWORK -->
 <section class="sec" id="network">
   <div class="wrap">
@@ -349,7 +303,6 @@ window.CONFIG = { ca: '', x: '', buy: '', chart: '', repo: '' };</script>
     <div class="btns rv" style="margin-top:18px" id="nt-retry" hidden><button class="btn" type="button" id="ntretry">RETRY</button></div>
   </div>
 </section>
-
 <!-- 16 DEATH -->
 <section class="sec" id="death">
   <div class="wrap">
@@ -368,7 +321,6 @@ window.CONFIG = { ca: '', x: '', buy: '', chart: '', repo: '' };</script>
     </div>
   </div>
 </section>
-
 <!-- 17 GENOME -->
 <section class="sec" id="genome">
   <div class="wrap">
@@ -383,7 +335,6 @@ window.CONFIG = { ca: '', x: '', buy: '', chart: '', repo: '' };</script>
     </div>
   </div>
 </section>
-
 <!-- 18 MACHINE -->
 <section class="sec" id="machine">
   <div class="wrap">
@@ -408,21 +359,6 @@ window.CONFIG = { ca: '', x: '', buy: '', chart: '', repo: '' };</script>
     </div>
   </div>
 </section>
-
-<!-- 19 TERMINAL -->
-<section class="sec" id="terminal">
-  <div class="wrap">
-    <div class="hd"><span class="n">19</span><span class="t" data-scr>TERMINAL</span><span class="r"></span><span class="st">PRESS /</span></div>
-    <h2 class="rv">Talk to <em>my life support.</em></h2>
-    <div class="term rv">
-      <div class="ph"><span>auro@life-support</span><span id="t-clock">—</span></div>
-      <div class="scr" id="scr" aria-live="polite"></div>
-      <form id="tform" autocomplete="off"><label class="ps" for="tin">auro@life-support:~$</label><input id="tin" spellcheck="false" autocapitalize="off" aria-label="Command"></form>
-    </div>
-    <div class="hint rv" id="hints"></div>
-  </div>
-</section>
-
 <!-- 20 GLOSSARY -->
 <section class="sec" id="glossary">
   <div class="wrap">
@@ -432,7 +368,6 @@ window.CONFIG = { ca: '', x: '', buy: '', chart: '', repo: '' };</script>
     <dl class="gloss rv" id="gl"></dl>
   </div>
 </section>
-
 <!-- 21 FAQ -->
 <section class="sec" id="faq">
   <div class="wrap">
@@ -457,20 +392,15 @@ window.CONFIG = { ca: '', x: '', buy: '', chart: '', repo: '' };</script>
     </div>
   </div>
 </section>
-
-<div class="end"><pre id="endlog"></pre></div>
-</main>
-
-<div class="idx" id="idx" role="dialog" aria-modal="true" aria-label="Index of sections" hidden>
-  <div class="ix"><div class="ih"><span>AURO/1 · INDEX</span><span class="dim">TYPE A NUMBER · ESC TO CLOSE</span><button type="button" id="idxclose">CLOSE</button></div><div class="il" id="idxlist"></div></div>
 </div>
+
 <div class="flat" id="flat" aria-hidden="true"><pre id="flatline"></pre><p>SIMULATION · NOTHING WAS SENT</p></div>
 <div class="toast" id="toast" role="status"></div>
 <span class="sr" aria-live="polite" id="live"></span>
 
 <script src="/assets/js/ascii.js"></script>
 <script src="/assets/js/app.js"></script>
-<script src="/assets/js/story.js"></script>
+<script src="/assets/js/tty.js"></script>
 <script src="/assets/js/tools.js"></script>
 <script src="/assets/js/live.js"></script>
 <script src="/assets/js/term.js"></script>
