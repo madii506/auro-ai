@@ -78,8 +78,8 @@
     }
   }
   function pctAt(out, done, d) { const a = new Float64Array(done); for (let i = 0; i < done; i++) a[i] = out.vals[i * (D + 1) + d]; a.sort(); const q = k => a[Math.min(done - 1, Math.floor(k * (done - 1) + 0.5))]; return [q(0.05), q(0.25), q(0.5), q(0.75), q(0.95)]; }
-  function drawFan(out, done, cfg) {
-    const el = $('#sim-fan'); const W = Math.min(150, width(el)), H = innerWidth < 560 ? 15 : 19, ax = 7, cw = W - ax; if (cw < 20) return;
+  function drawFan(out, done, cfg, Wforce, Hforce) {
+    const el = $('#sim-fan'); const W = Wforce || Math.min(150, width(el)), H = Hforce || (innerWidth < 560 ? 15 : 19), ax = 7, cw = W - ax; if (cw < 20) return '';
     const days = Array.from({ length: cw }, (_, c) => Math.round(c * D / (cw - 1))); const Q = days.map(d => pctAt(out, done, d));
     const billLine = M().burn(P().modes[P().modes.length - 1], cfg.solUsd).perDay * 30;
     const hiV = Math.max(cfg.V0 * 1.15, ...Q.map(q => q[4])); const loV = Math.max(1, Math.min(billLine * 0.4, cfg.V0 * 0.5));
@@ -91,7 +91,7 @@
     const CH = { o: '░', q: '▓', m: '█', b: '─' }, CL = { o: 'o', q: 'q', m: 'md', b: 'dl' };
     const lines = G.map((r, y) => { let s = `<span class="ax">${(labels[y] || '').padStart(ax - 2)} ${labels[y] ? '┤' : '│'}</span>`; let run = '', cls = null; const flush = () => { if (run) s += cls ? `<span class="${CL[cls]}">${run}</span>` : run; run = ''; }; for (const c of r) { const k = c || null; if (k !== cls) { flush(); cls = k; } run += k ? CH[k] : ' '; } flush(); return s; });
     let axis = ' '.repeat(ax - 1) + '└' + '─'.repeat(cw); const tick = new Array(cw + ax).fill(' '); [[0, 'now'], [91, '3m'], [182, '6m'], [274, '9m'], [365, '1y']].forEach(([d, l]) => { const c = ax + Math.round(d / D * (cw - 1)); const st = Math.min(cw + ax - l.length, Math.max(ax, c - (d === 365 ? l.length - 1 : 0))); for (let i = 0; i < l.length; i++) tick[st + i] = l[i]; });
-    el.innerHTML = lines.join('\n') + `\n<span class="ax">${axis}\n${tick.join('')}</span>`;
+    const html = lines.join('\n') + `\n<span class="ax">${axis}\n${tick.join('')}</span>`; if (!Wforce) el.innerHTML = html; return html;
   }
   function stats(out, cfg) {
     const n = PATHS, dth = out.death; const alive = d => { let k = 0; for (let i = 0; i < n; i++) if (dth[i] < 0 || dth[i] > d) k++; return k / n * 100; };
@@ -134,7 +134,7 @@
     };
     step(); SIM.ran = true;
   }
-  S.sim = { run: runSim, quick: (V0, income) => { const pr = prep(0); if (pr.err) return null; const cfg = { ...pr, seed: SIM.seed, income: income || 0, V0, start: (() => { const pm = M().pickMode(V0, pr.solUsd); const { t } = targets(pm.mode.id, V0, ch7Map(), {}); return P().assets.map(a => t[a.sym] || 0); })() }; const n = 200; const out = { vals: new Float32Array(n * (D + 1)), death: new Int16Array(n), endMode: new Int8Array(n) }; runPaths(cfg, out, 0, n); const alive = d => Array.from(out.death).filter(x => x < 0 || x > d).length / n * 100; return { n, a90: alive(90), a365: alive(365), solUsd: pr.solUsd }; }, setIncome: v => { $('#sim-i').value = v <= 0 ? 0 : Math.max(1, Math.min(1000, Math.round(1 + 999 * Math.log10(v / 0.1) / 4))); simLabels(); } };
+  S.sim = { full: (V0, income, W, H, trend) => { const pr = prep(trend ? 1 : 0); if (pr.err) return null; const cfg = { ...pr, seed: SIM.seed, income: income || 0, V0, start: startAlloc(V0, pr.solUsd) }; const out = { vals: new Float32Array(PATHS * (D + 1)), death: new Int16Array(PATHS), endMode: new Int8Array(PATHS) }; const t0 = performance.now(); runPaths(cfg, out, 0, PATHS); const n = PATHS, dth = out.death; const alive = d => { let k = 0; for (let i = 0; i < n; i++) if (dth[i] < 0 || dth[i] > d) k++; return k / n * 100; }; const end = Array.from({ length: n }, (_, i) => out.vals[i * (D + 1) + D]).sort((a, b) => a - b); const dd = Array.from(dth).filter(x => x > 0).sort((a, b) => a - b); return { html: drawFan(out, PATHS, cfg, W, H), a30: alive(30), a90: alive(90), a180: alive(180), a365: alive(365), med: end[Math.floor(n / 2)], deaths: dd.length, medDeath: dd.length ? dd[Math.floor(dd.length / 2)] : null, seed: SIM.seed, ms: Math.round(performance.now() - t0), solUsd: pr.solUsd, wallet: SIM.src === 'wallet' }; }, reseed: () => { SIM.seed = 1 + Math.floor(Math.random() * 999999); return SIM.seed; }, run: runSim, quick: (V0, income) => { const pr = prep(0); if (pr.err) return null; const cfg = { ...pr, seed: SIM.seed, income: income || 0, V0, start: (() => { const pm = M().pickMode(V0, pr.solUsd); const { t } = targets(pm.mode.id, V0, ch7Map(), {}); return P().assets.map(a => t[a.sym] || 0); })() }; const n = 200; const out = { vals: new Float32Array(n * (D + 1)), death: new Int16Array(n), endMode: new Int8Array(n) }; runPaths(cfg, out, 0, n); const alive = d => Array.from(out.death).filter(x => x < 0 || x > d).length / n * 100; return { n, a90: alive(90), a365: alive(365), solUsd: pr.solUsd }; }, setIncome: v => { $('#sim-i').value = v <= 0 ? 0 : Math.max(1, Math.min(1000, Math.round(1 + 999 * Math.log10(v / 0.1) / 4))); simLabels(); } };
   let simT = 0; const later = () => { simLabels(); clearTimeout(simT); simT = setTimeout(() => runSim(false), 260); };
   $('#sim-v').addEventListener('input', later); $('#sim-i').addEventListener('input', later);
   $('#sim-trend').addEventListener('click', e => { const b = e.target.closest('[data-trend]'); if (!b) return; SIM.trend = +b.dataset.trend; $$('#sim-trend button').forEach(x => x.classList.toggle('on', x === b)); runSim(true); });

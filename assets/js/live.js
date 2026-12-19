@@ -170,6 +170,7 @@
     if (vis.has('vitals')) $('#e-spent').textContent = '$' + c.spent.toFixed(6);
   }
   setInterval(() => { if (!document.hidden) clockTick(); }, 100);
+  S.bigClock = () => { const c = clockState(); return c ? { text: bigText(clockText(c.ms)), label: c.l, note: c.r, spent: c.spent, sl: c.sl, ms: c.ms } : null; };
   addEventListener('resize', () => { fitW = 0; });
 
   // ================================================================ 17 · the genome

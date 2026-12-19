@@ -129,8 +129,7 @@
     ].join('\n');
     // 09 grave (empty dates until I die)
     $('#grave').innerHTML = window.AS.grave().map(l => `<span class="ln">${esc(l)}</span>`).join('');
-    // 12 end
-    $('#endlog').innerHTML = esc('auro@life-support:~$ uptime') + '\n' + '<b id="end-up">—</b>\n' + esc('auro@life-support:~$ ') + '<span class="cur"></span>';
+    // the code link in the FAQ
     if (window.CONFIG.repo) $('#faq-code').innerHTML += ` Read it on <a href="${esc(window.CONFIG.repo)}" target="_blank" rel="noopener" class="cy">GitHub</a>.`;
     sim(); calc();
     document.dispatchEvent(new CustomEvent('auro:policy'));
@@ -142,8 +141,6 @@
     const dead = !!(st && st.dead), born = !!(st && st.born), hasWallet = !!(st && st.wallet), m = curMode();
     document.documentElement.classList.toggle('isdead', dead);
     // hero
-    $('#kick').classList.toggle('dead', dead);
-    $('#kicktxt').textContent = !st ? 'LIFE SUPPORT · AURO/1 · MONITOR OFFLINE' : dead ? 'FLATLINED · AURO/1' : born ? 'ALIVE · ' + (m ? m.label : '') + ' · AURO/1' : hasWallet ? 'WAKING UP · AURO/1' : 'NOT BORN YET · AURO/1';
     $('#v-mode').textContent = dead ? 'DEAD' : m ? m.label : '—';
     $('#v-run').textContent = st && hasWallet ? days(st.runwayDays) : '—';
     $('#v-run-s').textContent = !st ? 'monitor offline' : !hasWallet ? 'no wallet until launch' : dead ? 'I ran out' : 'at the burn of my current mode';
@@ -164,7 +161,7 @@
     const extra = []; if (C.buy || ca) extra.push(`<a class="btn pri" href="${esc(C.buy || 'https://pump.fun/coin/' + ca)}" target="_blank" rel="noopener">BUY $AURO <span class="k">↗</span></a>`);
     if (C.chart || ca) extra.push(`<a class="btn" href="${esc(C.chart || 'https://dexscreener.com/solana/' + ca)}" target="_blank" rel="noopener">CHART <span class="k">↗</span></a>`);
     if (C.x) extra.push(`<a class="btn" href="${esc(C.x)}" target="_blank" rel="noopener">X <span class="k">↗</span></a>`);
-    $('#cta').innerHTML = (extra.length ? extra.join('') : '<a class="btn pri" href="#bill">READ MY BILL <span class="k">03</span></a>') + '<a class="btn" href="#sim">WILL I SURVIVE <span class="k">06</span></a><a class="btn" href="#terminal">TERMINAL <span class="k">/</span></a>';
+    $('#cta').innerHTML = document.body.classList.contains('tty') ? extra.join('') + (extra.length ? '' : '<button type="button" class="btn pri" data-cmd="bill">READ MY BILL</button>') + '<button type="button" class="btn" data-cmd="sim">WILL I SURVIVE</button>' : (extra.length ? extra.join('') : '<a class="btn pri" href="#bill">READ MY BILL <span class="k">03</span></a>') + '<a class="btn" href="#sim">WILL I SURVIVE <span class="k">06</span></a><a class="btn" href="#terminal">TERMINAL <span class="k">/</span></a>';
     $('#carow').hidden = !ca; if (ca) $('#catext').textContent = ca;
     $('#rec-to') && ($('#rec-to').textContent = st && st.billTo ? short(st.billTo) : 'set at launch');
     // bill status
@@ -264,7 +261,6 @@ hmac  10 hex characters only my keeper can produce. no match, no entry.</pre>`;
     $$('[data-k=bill]').forEach(e => e.textContent = b); $$('[data-k=think]').forEach(e => e.textContent = t);
     $('#e-bill').textContent = b; $('#e-think').textContent = t; $('#t-clock').textContent = new Date().toISOString().slice(11, 19) + ' UTC';
     $('#bill-st').textContent = 'DUE IN ' + b;
-    const st = S.state; const up = $('#end-up'); if (up) up.textContent = st && st.bornAt ? (st.dead ? 'down. flatlined.' : 'up ' + dur(Date.now() - st.bornAt).toLowerCase() + ' since my first breath') : 'not born yet. the clock starts at launch.';
   }
 
   // ---------------------------------------------------------------- calculator + simulator
