@@ -103,15 +103,9 @@ h2 em{font-style:normal;color:var(--cy)}
 /* hero */
 .hero{position:relative;padding-top:30px;padding-bottom:22px;min-height:calc(100vh - 73px);display:flex;flex-direction:column}
 .hero .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;flex:1}
-.kick{font-size:11.5px;letter-spacing:.16em;color:var(--mid);display:flex;gap:10px;align-items:center;margin-bottom:16px}
-.kick i{font-style:normal;color:var(--cy);animation:blink 1.4s steps(1,end) infinite}
-.kick.dead i{color:var(--vi)}
-h1{font-size:clamp(32px,4.1vw,58px);line-height:1.03;letter-spacing:-.035em;font-weight:800;margin:0 0 18px;text-shadow:var(--split)}
-.hero p.sub{font-size:clamp(15px,1.2vw,17px);color:var(--mid);max-width:46ch;margin:0 0 22px}
-.hero p.sub b{color:var(--fg);font-weight:500}
+h1{font-size:clamp(32px,4.1vw,58px);line-height:1.03;letter-spacing:-.035em;font-weight:800;margin:0 0 28px;text-shadow:var(--split)}
 .mascot{position:relative;display:flex;justify-content:center;align-items:center;min-height:360px}
 .mascot pre{font-size:clamp(7px,min(0.66vw,1.18vh),10.5px);line-height:1;letter-spacing:0;color:var(--fg);text-shadow:-1px -.5px 0 var(--cy),1px .5px 0 var(--vi);user-select:none;white-space:pre}
-.mascot .tag{position:absolute;left:0;bottom:4px;font-size:11px;letter-spacing:.12em;color:var(--dim)}
 .vitals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);margin-bottom:20px}
 .vital{padding:12px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
 .vital:nth-child(2n){border-right:0}.vital:nth-child(n+3){border-bottom:0}
@@ -282,13 +276,9 @@ summary::after{content:"+";color:var(--cy);font-weight:400}
 details[open] summary::after{content:"−"}
 details .a{padding:0 0 20px;color:var(--mid);max-width:76ch}
 details .a b{color:var(--fg);font-weight:500}
-.end{padding:90px 0 120px;text-align:center;border-top:1px solid var(--line)}
-.end pre{display:inline-block;text-align:left;font-size:12px;color:var(--dim);line-height:1.5}
-.end pre b{color:var(--fg)}
 
 /* dead mode: the whole page goes violet and still */
 html.isdead h1{text-shadow:none;color:var(--mid)}
-html.isdead .kick i{color:var(--vi)}
 .flat{position:fixed;inset:0;z-index:55;background:#000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;opacity:0;visibility:hidden;transition:opacity .3s}
 .flat.on{opacity:1;visibility:visible}
 .flat pre{color:var(--vi);font-size:14px}
@@ -318,7 +308,6 @@ html.isdead .kick i{color:var(--vi)}
   .sec{padding-top:76px;padding-bottom:76px}
 }
 @media (max-width:560px){
-  .mascot .tag{display:none}
   .vital .s{white-space:normal}
   .vital .l span:last-child{display:none}
   .receipt{font-size:10.5px;padding:16px 12px}
@@ -556,3 +545,72 @@ html.isdead .clock .big{color:var(--vi);text-shadow:none}
 .vbtn:hover{color:var(--fg);border-color:var(--cy)}
 .entry .ea{display:flex;flex-direction:column;align-items:flex-end;gap:6px}.entry .ea .vbtn{margin-left:0}
 @media (max-width:860px){.entry .ea{flex-direction:row;align-items:center;gap:10px}.vbtn{height:30px}}
+
+/* ============ AURO as one full-screen terminal ============ */
+body.tty{height:100vh;height:100dvh;overflow:hidden}
+html:has(body.tty){overflow:hidden}
+.app{position:relative;z-index:1;display:flex;flex-direction:column;height:100vh;height:100dvh}
+.bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;height:44px;flex:none;padding:0 16px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.9)}
+.bar .brand{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:.2em;font-size:13px}
+.bar .brand i{font-style:normal;color:var(--cy);font-size:8px;animation:blink 1.6s steps(1,end) infinite}
+.bar .brand i.dead{color:var(--vi);animation:none}.bar .brand i.off{color:var(--dim);animation:none}
+.cmds{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;min-width:0}
+.cmds::-webkit-scrollbar{display:none}
+.cmds>:first-child{margin-left:auto}.cmds>:last-child{margin-right:auto}
+.cmds button{background:none;border:0;border-bottom:1px solid transparent;color:var(--mid);font-size:11.5px;letter-spacing:.05em;padding:7px 7px;cursor:pointer;white-space:nowrap;transition:color .15s,border-color .15s}
+.cmds button:hover,.cmds button:focus-visible{color:var(--fg);border-bottom-color:var(--cy);outline:none}
+.bar .clk{font-size:11px;letter-spacing:.12em;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+.app .tape{flex:none;border-top:0;border-bottom:1px solid var(--line)}
+.body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(300px,370px) minmax(0,1fr)}
+.side{border-right:1px solid var(--line);overflow-y:auto;overflow-x:hidden;padding:16px 18px 20px;display:flex;flex-direction:column;gap:14px;background:rgba(0,0,0,.6);scrollbar-width:none}
+.side::-webkit-scrollbar{display:none}
+.side #head{font-size:5px;line-height:1;letter-spacing:0;white-space:pre;color:var(--fg);text-shadow:-.6px -.3px 0 var(--cy),.6px .3px 0 var(--vi);align-self:center;user-select:none;margin:0}
+.side h1{font-size:21px;line-height:1.14;margin:0;letter-spacing:-.02em}
+.side .vitals{margin:0}
+.side .vital{padding:9px 12px}
+.side .vital .v{font-size:19px}
+.side .ecg{margin:0;padding:8px 0 6px}
+.side .ecg pre{font-size:10px;margin:6px 0}
+.side .ecg .meta{font-size:10.5px;letter-spacing:.1em;gap:10px}
+.side .ecg .meta b{color:var(--cy)}
+.side .btns{gap:8px}.side .btns .btn{height:36px;padding:0 12px;font-size:11.5px}
+.side .ca{margin:0;font-size:11.5px}
+.term{display:flex;flex-direction:column;min-height:0;min-width:0;background:rgba(1,1,1,.74);border:0;height:auto}
+.term .scr{flex:1;overflow-y:auto;padding:18px 24px 12px;font-size:13.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;scrollbar-width:thin;scrollbar-color:#222 transparent}
+.term .scr>div{animation:tin .18s ease-out}
+@keyframes tin{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+.term .scr .blk{white-space:pre;overflow-x:auto;word-break:normal;margin:4px 0 6px;scrollbar-width:none}
+.term .scr .c{color:var(--fg);margin-top:12px}
+.term .scr .dim{color:var(--dim)}
+.term .scr b{color:var(--fg);font-weight:600}
+.term .scr .split{text-shadow:var(--split)}
+.term .scr .big{display:inline-block;color:var(--fg);text-shadow:-1px -.5px 0 var(--cy),1px .5px 0 var(--vi);font-size:9px;line-height:1;margin:8px 0}
+.term .scr span.o{color:#3a3a37}.term .scr span.q{color:#77776f}.term .scr span.md{color:var(--cy)}.term .scr span.dl{color:var(--vi)}.term .scr span.ax{color:var(--dim)}
+.term .scr .stamp{white-space:pre}
+.term .scr a{color:var(--cy)}
+.term form{border-top:1px solid var(--line);height:52px;padding:0 24px;flex:none;display:flex;align-items:center;gap:10px;background:#000}
+.term .ps{color:var(--cy);font-size:13.5px}
+.term input{font-size:13.5px}
+.tty .toast{top:96px}
+@media (prefers-reduced-motion:reduce){.term .scr>div{animation:none}}
+@media (max-width:860px){
+  .body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  .side{border-right:0;border-bottom:1px solid var(--line);flex-direction:row;flex-wrap:nowrap;align-items:center;gap:10px;padding:8px 10px}
+  .side #head{font-size:2.1px;flex:none}
+  .side h1,.side .ecg,.side .btns,.side .ca{display:none}
+  .side .vitals{flex:1;min-width:0;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .side .vital{padding:5px 7px;border-bottom:0!important;border-right:1px solid var(--line)!important}.side .vital:last-child{border-right:0!important}
+  .side .vital .l{font-size:9px;letter-spacing:.1em}.side .vital .l span:last-child{display:none}
+  .side .vital .v{font-size:13px;margin-top:2px}.side .vital .s,.side .vital .meter{display:none}
+  .bar{grid-template-columns:auto minmax(0,1fr);gap:10px;padding:0 10px}
+  .bar .clk{display:none}
+  .cmds>:first-child{margin-left:0}
+  .cmds button{padding:9px 7px}
+  .term .scr{padding:12px 12px 8px;font-size:12px}
+  .term .scr .blk{font-size:11px}
+  .term form{padding:0 12px;height:50px}
+  .term .ps,.term input{font-size:12px}
+}
+.term .scr .blk.tight{line-height:1.08}
+.side .vital .s{display:none}.side .vital:nth-child(2) .l span:last-child,.side .vital:nth-child(3) .l span:last-child{display:none}
+.side .vital .meter{margin-top:4px}
