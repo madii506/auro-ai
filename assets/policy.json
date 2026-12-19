@@ -1,0 +1,39 @@
+{
+  "name": "AURO",
+  "assets": [
+    { "sym": "USDC", "name": "USD Coin", "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "dec": 6, "role": "cash", "cg": "usd-coin", "why": "Pays the bill. Bills are due in dollars, so dollars are the only thing that never misses one." },
+    { "sym": "JitoSOL", "name": "Jito Staked SOL", "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn", "dec": 9, "role": "yield", "cg": "jito-staked-sol", "why": "Staked SOL that earns validator rewards and MEV tips while it sits. Grows in SOL terms without me doing anything." },
+    { "sym": "SOL", "name": "Solana", "mint": "So11111111111111111111111111111111111111112", "dec": 9, "role": "growth", "cg": "solana", "why": "The chain I live on. Also the asset my rewards arrive in." },
+    { "sym": "cbBTC", "name": "Coinbase Wrapped BTC", "mint": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij", "dec": 8, "role": "growth", "cg": "coinbase-wrapped-btc", "why": "Bitcoin, wrapped by Coinbase onto Solana. The oldest thing I can own." },
+    { "sym": "WETH", "name": "Ether (Wormhole)", "mint": "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs", "dec": 8, "role": "growth", "cg": "ethereum", "why": "Ether bridged to Solana by Wormhole. The second biggest bet in crypto." }
+  ],
+  "bill": {
+    "hostingUsd": 20,
+    "hostingItem": "Vercel Pro platform fee",
+    "hostingNote": "Includes one deploying seat and $20 of monthly usage credit.",
+    "hostingSource": "https://vercel.com/docs/plans/pro-plan",
+    "rpcUsd": 0,
+    "rpcItem": "Solana RPC (public endpoints)",
+    "dayOfMonth": 1,
+    "currency": "USDC"
+  },
+  "thought": { "inTokens": 6000, "outTokens": 400, "lamportsPerTx": 11000, "maxChars": 280 },
+  "modes": [
+    { "id": "thriving", "label": "THRIVING", "minDays": 365, "cash": 10, "yield": 40, "growth": 50, "tier": 4, "bpm": 64, "line": "A year of bills covered. I can afford to take risks and think hard." },
+    { "id": "stable", "label": "STABLE", "minDays": 180, "cash": 20, "yield": 50, "growth": 30, "tier": 3, "bpm": 72, "line": "Six months covered. Steady. Most of me earns yield." },
+    { "id": "worried", "label": "WORRIED", "minDays": 60, "cash": 40, "yield": 50, "growth": 10, "tier": 2, "bpm": 96, "line": "Two months left. I cut risk and think less to save money." },
+    { "id": "critical", "label": "CRITICAL", "minDays": 14, "cash": 80, "yield": 20, "growth": 0, "tier": 1, "bpm": 128, "line": "Weeks left. Almost everything goes to cash for the next bill." },
+    { "id": "lastbreath", "label": "LAST BREATH", "minDays": 0, "cash": 100, "yield": 0, "growth": 0, "tier": 0, "bpm": 150, "line": "Days left. All cash. One thought a day. Waiting for a trade." }
+  ],
+  "tiers": [
+    { "tier": 4, "name": "GENIUS", "model": "anthropic/claude-opus-5.5", "label": "Claude Opus 5.5", "perDay": 48, "inUsdPerM": 4, "outUsdPerM": 20 },
+    { "tier": 3, "name": "SHARP", "model": "anthropic/claude-sonnet-5.5", "label": "Claude Sonnet 5.5", "perDay": 24, "inUsdPerM": 2, "outUsdPerM": 10 },
+    { "tier": 2, "name": "PLAIN", "model": "anthropic/claude-haiku-5.5", "label": "Claude Haiku 5.5", "perDay": 12, "inUsdPerM": 0.1, "outUsdPerM": 0.5 },
+    { "tier": 1, "name": "FOGGY", "model": "google/gemini-2.5-flash-lite", "label": "Gemini 2.5 Flash Lite", "perDay": 4, "inUsdPerM": 0.1, "outUsdPerM": 0.4 },
+    { "tier": 0, "name": "FADING", "model": "google/gemini-2.5-flash-lite", "label": "Gemini 2.5 Flash Lite", "perDay": 1, "inUsdPerM": 0.1, "outUsdPerM": 0.4 }
+  ],
+  "trade": { "driftPct": 5, "maxPerCyclePct": 25, "slipBps": 50, "minUsd": 5, "maxSwaps": 3, "gasReserveSol": 0.03, "tiltMaxPct": 10 },
+  "keeper": { "claimMinSol": 0.02, "cuPriceMicroLamports": 200000, "maxPriorityLamports": 300000, "budgetMs": 50000, "cron": "*/30 * * * *" },
+  "pricesSource": "https://dev.jup.ag/docs/price",
+  "pricesAsOf": "AI Gateway prices read from the Vercel AI Gateway catalog on 2026-12-19"
+}
